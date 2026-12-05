@@ -114,6 +114,7 @@ button.on{background:#b98a2c;border-color:#e0b04f;color:#1a1306}
    <h1>Say the Word</h1>
    <p>Type a command and the island's rules change to match. Press Ideas for ready-made ones. Pick a game.</p>
    <div id="scen"></div>
+   <p style="margin:12px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:#e8e4d8;opacity:.45;user-select:none">A GAME BY CUBICOBELUS</p>
   </div>
  </div>
  <div id="end" hidden>
@@ -4541,6 +4542,21 @@ resize();
 if (startMode === null) $('start').hidden = false;
 syncLog(); syncPacks(); hud();
 requestAnimationFrame(frame);
+})();
+</script>
+<div id="phoneNotice" style="display:none;position:fixed;inset:0;z-index:99999;place-items:center;background:rgba(0,0,0,.72);padding:24px;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#e8e4d8;text-align:center">
+  <div style="max-width:320px;background:#1b232d;border:1px solid #b98a2c;border-radius:8px;padding:20px 22px">
+    <div style="font-weight:600;margin-bottom:6px;color:#ffd98a">Best on a computer</div>
+    <div style="opacity:.8;margin-bottom:14px">Say the Word is made for a keyboard and a computer screen: you type commands and paste answers.</div>
+    <button type="button" style="font:inherit;padding:8px 18px;border:0;border-radius:6px;background:#ffd98a;color:#10151c;cursor:pointer">Play anyway</button>
+  </div>
+</div>
+<script>
+(function () {
+  var n = document.getElementById('phoneNotice');
+  if (!n || !window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+  n.style.display = 'grid';
+  n.querySelector('button').addEventListener('click', function () { n.style.display = 'none'; });
 })();
 </script>
 </body>
